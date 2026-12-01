@@ -13,7 +13,7 @@ itsdangerous==2.2.0
 Jinja2>=3.1.6
 MarkupSafe==2.1.5
 openai==1.56.0
-openlayer>=0.2.0a83
+openlayer>=0.36.0
 pydantic==2.14.1
 pydantic_core==2.50.1
 python-dotenv==1.2.4
