@@ -2,7 +2,7 @@ openai==3.35.1
 openlayer==0.36.0
 
 # Minimum patched versions for transitive dependencies
-anyio>=4.14.2
+anyio>=4.16.0
 certifi>=2026.10.18
 idna>=3.20
 requests>=2.33.0
