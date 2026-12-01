@@ -1,5 +1,5 @@
 openai==1.56.0
-openlayer>=0.2.0a83
+openlayer>=0.36.0
 
 # Minimum patched versions for transitive dependencies
 anyio>=4.14.2
