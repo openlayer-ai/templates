@@ -4,7 +4,7 @@ openlayer>=0.2.0a42
 pandas==2.2.3
 python-dotenv==1.2.4
 scikit-learn==1.9.1
-sentence-transformers==6.1.0
+sentence-transformers==6.3.0
 
 # Minimum patched versions for transitive dependencies
 anyio>=4.14.2
