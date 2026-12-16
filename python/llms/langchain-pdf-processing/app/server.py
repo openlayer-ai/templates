@@ -2,7 +2,7 @@ import os
 import uuid
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, send_file
+from flask import Flask, abort, render_template, request, send_from_directory
 from model import cv_extractor
 
 load_dotenv(dotenv_path=".env")
@@ -17,6 +17,9 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Create the uploads folder if it doesn't exist
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
+
+# Only these bundled files can be picked from the "sample CV" form
+SAMPLE_CVS = {"./data/cv_1.pdf", "./data/cv_2.pdf", "./data/cv_3.pdf"}
 
 
 def process_cv(pdf_path):
@@ -43,6 +46,8 @@ def upload_file():
         # If a sample CV was selected
         if "sample_cv" in request.form:
             sample_cv = request.form["sample_cv"]
+            if sample_cv not in SAMPLE_CVS:
+                abort(400, "Unknown sample CV")
 
             # Process the selected sample CV
             cv_details = process_cv(sample_cv)
@@ -54,16 +59,12 @@ def upload_file():
 
 @app.route("/uploads/<path:filename>")
 def uploaded_file(filename):
-    file_path = os.path.join(app.config["UPLOAD_FOLDER"], filename)
-
-    if not os.path.exists(file_path):
-        return "File not found", 404
-
-    return send_file(
-        file_path,
+    # send_from_directory rejects paths that resolve outside the uploads folder
+    return send_from_directory(
+        os.path.abspath(app.config["UPLOAD_FOLDER"]),
+        filename,
         mimetype="application/pdf",
         as_attachment=True,
-        download_name=filename,
     )
 
 
