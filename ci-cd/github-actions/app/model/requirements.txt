@@ -6,4 +6,4 @@ anyio>=4.16.0
 certifi>=2026.11.20
 idna>=3.20
 requests>=2.33.0
-tqdm>=4.70.1
+tqdm>=4.70.2
