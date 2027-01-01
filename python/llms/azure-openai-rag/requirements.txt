@@ -1,4 +1,4 @@
-annotated-types==0.8.0
+annotated-types==0.9.0
 anyio==4.16.0
 blinker==1.9.0
 certifi==2026.11.20
@@ -17,7 +17,7 @@ openlayer>=0.36.0
 psutil==5.8.0
 pydantic==2.14.4
 pydantic_core==2.50.5
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 ramp-packer==2.5.20
 redis==4.5.5
 rltest==0.7.32
