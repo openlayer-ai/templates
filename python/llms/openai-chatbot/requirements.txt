@@ -27,4 +27,4 @@ Werkzeug>=3.1.9
 
 # Minimum patched versions for transitive dependencies
 pygments>=2.20.0
-requests>=2.33.0
+requests>=2.34.2
