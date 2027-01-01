@@ -1,4 +1,4 @@
-openai==3.60.0
+openai==3.76.1
 openlayer==0.36.0
 
 # Minimum patched versions for transitive dependencies
